@@ -1,0 +1,197 @@
+==========================================
+  SYSLOG AUDIT — WEEK 1 LAB
+  Analyst: OKECHUKWU OKOROAFOR JOHN
+  Date: Sat 27 Jun 2026 13:45:05 WAT
+==========================================
+
+--- LAST 50 SYSTEM LOG ENTRIES ---
+Jun 27 13:39:10 kali systemd[1]: Finished phpsessionclean.service - Clean php session files.
+Jun 27 13:39:27 kali sudo[284363]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/tail -50 /var/log/syslog
+Jun 27 13:39:27 kali sudo[284363]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:39:27 kali sudo[284363]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:39:27 kali sudo[284409]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i failed\\|failure\\|invalid /var/log/auth.log
+Jun 27 13:39:27 kali sudo[284409]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:39:27 kali sudo[284409]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:39:27 kali sudo[284414]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i 'accepted\\|session opened' /var/log/auth.log
+Jun 27 13:39:27 kali sudo[284414]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:39:27 kali sudo[284414]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:39:27 kali sudo[284419]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i sudo /var/log/auth.log
+Jun 27 13:39:27 kali sudo[284419]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:39:27 kali sudo[284419]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:40:46 kali sudo[285091]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/tail -50 /var/log/syslog
+Jun 27 13:40:46 kali sudo[285091]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285091]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:40:46 kali sudo[285095]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i failed\\|failure\\|invalid /var/log/auth.log
+Jun 27 13:40:46 kali sudo[285095]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285095]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:40:46 kali sudo[285100]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i 'accepted\\|session opened' /var/log/auth.log
+Jun 27 13:40:46 kali sudo[285100]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285100]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:40:46 kali sudo[285105]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i sudo /var/log/auth.log
+Jun 27 13:40:46 kali sudo[285105]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285105]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:41:21 kali chrome-remote-desktop[219808]: [0627/134121.127504:INFO:remoting/host/heartbeat_sender.cc:236] Sending heartbeat.
+Jun 27 13:41:30 kali chrome-remote-desktop[219808]: [0627/134130.635471:WARNING:remoting/signaling/message_channel.cc:180] Timed out waiting for message from server.
+Jun 27 13:42:40 kali sudo[286048]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager -n 50
+Jun 27 13:42:40 kali sudo[286048]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:40 kali sudo[286048]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:42:40 kali sudo[286060]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager
+Jun 27 13:42:40 kali sudo[286060]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:41 kali sudo[286060]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:42:41 kali sudo[286074]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager
+Jun 27 13:42:41 kali sudo[286074]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:42 kali sudo[286074]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:42:42 kali sudo[286088]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager
+Jun 27 13:42:42 kali sudo[286088]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:43 kali sudo[286088]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:42:43 kali sudo[286102]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/tail -20 /var/log/apache2/access.log
+Jun 27 13:42:43 kali sudo[286102]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:43 kali sudo[286102]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:42:43 kali sudo[286106]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/tail -20 /var/log/apache2/error.log
+Jun 27 13:42:43 kali sudo[286106]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:43 kali sudo[286106]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:45:01 kali CRON[287300]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Jun 27 13:45:01 kali CRON[287302]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Jun 27 13:45:01 kali CRON[287300]: pam_unix(cron:session): session closed for user root
+Jun 27 13:45:05 kali sudo[287331]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager -n 50
+Jun 27 13:45:05 kali sudo[287331]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+
+--- FAILED LOGIN ATTEMPTS ---
+Jun 27 12:59:39 kali chrome-remote-desktop[219808]: [0627/125939.794391:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 12:59:41 kali chrome-remote-desktop[219808]: [0627/125941.991912:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 12:59:42 kali chrome-remote-desktop[219808]: [0627/125942.017206:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:48 kali chrome-remote-desktop[219808]: [0627/130048.488243:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:48 kali chrome-remote-desktop[219808]: [0627/130048.506525:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:50 kali chrome-remote-desktop[219808]: [0627/130050.308328:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:52 kali chrome-remote-desktop[219808]: [0627/130052.400621:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:52 kali chrome-remote-desktop[219808]: [0627/130052.559415:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:52 kali chrome-remote-desktop[219808]: [0627/130052.581670:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:55 kali chrome-remote-desktop[219808]: [0627/130055.622362:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:00:55 kali chrome-remote-desktop[219808]: [0627/130055.708081:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:01:00 kali chrome-remote-desktop[219808]: [0627/130100.151994:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:01:00 kali chrome-remote-desktop[219808]: [0627/130100.176299:ERROR:net/socket/ssl_client_socket_impl.cc:963] handshake failed; returned -1, SSL error code 1, net_error -100
+Jun 27 13:05:49 kali dbus-daemon[618]: [system] Activation via systemd failed for unit 'dbus-org.bluez.service': Unit dbus-org.bluez.service not found.
+Jun 27 13:09:05 kali xdg-desktop-portal[267724]: (xdg-desktop-portal-validate-icon:2): GLib-WARNING **: 12:09:05.597: getpwuid_r(): failed due to unknown user id (1000)
+Jun 27 13:09:07 kali xdg-desktop-portal[267923]: (xdg-desktop-portal-validate-icon:2): GLib-WARNING **: 12:09:07.806: getpwuid_r(): failed due to unknown user id (1000)
+Jun 27 13:20:35 kali xdg-desktop-portal[273963]: (xdg-desktop-portal-validate-icon:2): GLib-WARNING **: 12:20:35.484: getpwuid_r(): failed due to unknown user id (1000)
+Jun 27 13:31:24 kali xdg-desktop-portal[279982]: (xdg-desktop-portal-validate-icon:2): GLib-WARNING **: 12:31:24.449: getpwuid_r(): failed due to unknown user id (1000)
+Jun 27 13:39:27 kali sudo[284409]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i failed\\|failure\\|invalid /var/log/auth.log
+Jun 27 13:40:46 kali sudo[285095]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i failed\\|failure\\|invalid /var/log/auth.log
+
+--- SUCCESSFUL LOGINS ---
+Jun 27 13:39:27 kali sudo[284363]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:39:27 kali sudo[284409]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:39:27 kali sudo[284414]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i 'accepted\\|session opened' /var/log/auth.log
+Jun 27 13:39:27 kali sudo[284414]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:39:27 kali sudo[284419]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285091]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285095]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285100]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/grep -i 'accepted\\|session opened' /var/log/auth.log
+Jun 27 13:40:46 kali sudo[285100]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:40:46 kali sudo[285105]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:40 kali sudo[286048]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:40 kali sudo[286060]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:41 kali sudo[286074]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:42 kali sudo[286088]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:43 kali sudo[286102]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:42:43 kali sudo[286106]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:45:01 kali CRON[287300]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Jun 27 13:45:05 kali sudo[287331]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:45:05 kali sudo[287335]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:45:06 kali sudo[287349]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+
+--- SUDO USAGE ---
+Jun 27 13:45:05 kali sudo[287331]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:45:05 kali sudo[287331]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:45:05 kali sudo[287335]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager
+Jun 27 13:45:05 kali sudo[287335]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:45:06 kali sudo[287335]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:45:06 kali sudo[287349]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager
+Jun 27 13:45:06 kali sudo[287349]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+Jun 27 13:45:07 kali sudo[287349]: pam_unix(sudo:session): session closed for user root
+Jun 27 13:45:07 kali sudo[287363]:    chigo : TTY=pts/1 ; PWD=/home/chigo ; USER=root ; COMMAND=/usr/bin/journalctl --no-pager
+Jun 27 13:45:07 kali sudo[287363]: pam_unix(sudo:session): session opened for user root(uid=0) by chigo(uid=1000)
+
+--- APACHE ACCESS LOG ---
+
+--- CURRENTLY LOGGED IN USERS ---
+chigo    chrome-remote-desktop 2026-06-27 00:47
+chigo    seat0        2026-06-27 00:02 (:0)
+ 13:45:08 up 1 day,  3:42,  3 users,  load average: 0.64, 0.63, 0.64
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+chigo    chrome   -                00:47    0.00s  0.00s  0.24s /usr/bin/python3 /opt/google/chrome-remote-desktop/chrome-remote-desktop --child-process --config=/home/chigo/.config/chrome-remote-desktop/host#d6ca3fd0c3a3b462ff2b83436dda495e.json --start
+chigo             -                00:02           0.00s  0.01s lightdm --session-child 12 24
+
+--- RUNNING PROCESSES ---
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1  26836 16696 ?        Ss   Jun26   0:05 /sbin/init splash
+root           2  0.0  0.0      0     0 ?        S    Jun26   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    Jun26   0:00 [pool_workqueue_release]
+root           4  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/R-rcu_gp]
+root           5  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/R-sync_wq]
+root           6  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/R-kvfree_rcu_reclaim]
+root           7  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/R-slub_flushwq]
+root           8  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/R-netns]
+root          10  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/0:0H-events_highpri]
+root          13  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/R-mm_percpu_wq]
+root          14  0.0  0.0      0     0 ?        S    Jun26   0:28 [ksoftirqd/0]
+root          15  0.0  0.0      0     0 ?        I    Jun26   0:15 [rcu_preempt]
+root          16  0.0  0.0      0     0 ?        S    Jun26   0:00 [rcu_exp_par_gp_kthread_worker/0]
+root          17  0.0  0.0      0     0 ?        S    Jun26   0:00 [rcu_exp_gp_kthread_worker]
+root          18  0.0  0.0      0     0 ?        S    Jun26   0:00 [migration/0]
+root          19  0.0  0.0      0     0 ?        S    Jun26   0:00 [idle_inject/0]
+root          20  0.0  0.0      0     0 ?        S    Jun26   0:00 [cpuhp/0]
+root          21  0.0  0.0      0     0 ?        S    Jun26   0:00 [cpuhp/1]
+root          22  0.0  0.0      0     0 ?        S    Jun26   0:00 [idle_inject/1]
+root          23  0.0  0.0      0     0 ?        S    Jun26   0:00 [migration/1]
+root          24  0.0  0.0      0     0 ?        S    Jun26   0:01 [ksoftirqd/1]
+root          26  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/1:0H-events_highpri]
+root          27  0.0  0.0      0     0 ?        S    Jun26   0:00 [cpuhp/2]
+root          28  0.0  0.0      0     0 ?        S    Jun26   0:00 [idle_inject/2]
+root          29  0.0  0.0      0     0 ?        S    Jun26   0:00 [migration/2]
+root          30  0.0  0.0      0     0 ?        S    Jun26   0:07 [ksoftirqd/2]
+root          32  0.0  0.0      0     0 ?        I<   Jun26   0:00 [kworker/2:0H-events_highpri]
+root          33  0.0  0.0      0     0 ?        S    Jun26   0:00 [cpuhp/3]
+root          34  0.0  0.0      0     0 ?        S    Jun26   0:00 [idle_inject/3]
+
+--- OPEN NETWORK CONNECTIONS ---
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+tcp   LISTEN 0      4096         0.0.0.0:8080       0.0.0.0:*   
+tcp   LISTEN 0      4096       127.0.0.1:9050       0.0.0.0:*   
+tcp   LISTEN 0      4096       127.0.0.1:45335      0.0.0.0:*   
+tcp   LISTEN 0      4096            [::]:8080          [::]:*   
+
+--- DISK USAGE ---
+Filesystem      Size  Used Avail Use% Mounted on
+udev            7.5G     0  7.5G   0% /dev
+tmpfs           1.6G  1.8M  1.6G   1% /run
+/dev/nvme0n1p7   86G   30G   52G  37% /
+tmpfs           7.7G   60M  7.6G   1% /dev/shm
+efivarfs        384K  100K  280K  27% /sys/firmware/efi/efivars
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           7.7G  6.2M  7.7G   1% /tmp
+/dev/nvme0n1p4  976M  328K  975M   1% /boot/efi
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           1.6G   20M  1.6G   2% /run/user/1000
+
+--- RECENT PACKAGE INSTALLS ---
+2026-06-27 00:24:35 status unpacked xserver-xorg-video-dummy:amd64 1:0.4.0-1
+2026-06-27 00:24:35 status half-configured xserver-xorg-video-dummy:amd64 1:0.4.0-1
+2026-06-27 00:24:35 status installed xserver-xorg-video-dummy:amd64 1:0.4.0-1
+2026-06-27 00:24:35 configure chrome-remote-desktop:amd64 150.0.7871.19 <none>
+2026-06-27 00:24:35 status unpacked chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:24:35 status half-configured chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:24:36 status installed chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:27:47 startup archives install
+2026-06-27 00:27:47 upgrade chrome-remote-desktop:amd64 150.0.7871.19 150.0.7871.19
+2026-06-27 00:27:47 status half-configured chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:27:47 status unpacked chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:27:47 status half-installed chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:27:47 status triggers-pending desktop-file-utils:amd64 0.28-1
+2026-06-27 00:27:47 status unpacked chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:27:47 configure chrome-remote-desktop:amd64 150.0.7871.19 150.0.7871.19
+2026-06-27 00:27:47 status half-configured chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:27:48 status installed chrome-remote-desktop:amd64 150.0.7871.19
+2026-06-27 00:27:48 trigproc desktop-file-utils:amd64 0.28-1 <none>
+2026-06-27 00:27:48 status half-configured desktop-file-utils:amd64 0.28-1
+2026-06-27 00:27:48 status installed desktop-file-utils:amd64 0.28-1

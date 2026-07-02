@@ -1,0 +1,66 @@
+==================================================
+  PAYLITENG LOG ANALYSIS — PYTHON REPORT
+  Analyst: OKECHUKWU OKOROAFOR JOHN
+  Date: 2026-06-27 13:57:57
+  Log File: /home/chigo/TechRise_Assignment/week3/target.log
+==================================================
+
+--- FAILED LOGIN ATTEMPTS ---
+Jun 15 08:01:12 payliteng sshd[1234]: Failed password for root from 185.220.101.47 port 4444 ssh2
+Jun 15 08:01:15 payliteng sshd[1234]: Failed password for root from 185.220.101.47 port 4444 ssh2
+Jun 15 08:01:18 payliteng sshd[1234]: Failed password for admin from 185.220.101.47 port 4444 ssh2
+Jun 15 08:01:21 payliteng sshd[1234]: Failed password for admin from 185.220.101.47 port 4445 ssh2
+Jun 15 08:01:24 payliteng sshd[1234]: Failed password for adaeze from 185.220.101.47 port 4446 ssh2
+Jun 15 08:06:00 payliteng sshd[1234]: Failed password for root from 192.168.1.105 port 2222 ssh2
+Jun 15 08:06:05 payliteng sshd[1234]: Failed password for root from 192.168.1.105 port 2222 ssh2
+Jun 15 08:06:10 payliteng sshd[1234]: Failed password for root from 192.168.1.105 port 2222 ssh2
+
+--- TOP ATTACKING IPs ---
+  185.220.101.47 — 5 attempts
+  192.168.1.105 — 3 attempts
+
+--- SUCCESSFUL LOGINS ---
+Jun 15 08:05:00 payliteng sshd[1234]: Accepted password for adaeze from 41.58.177.23 port 5555 ssh2
+Jun 15 08:09:00 payliteng sshd[1234]: Accepted password for root from 41.58.177.23 port 6666 ssh2
+
+--- FTP ACTIVITY ---
+Jun 15 08:02:00 payliteng vsftpd[2001]: CONNECT: Client 185.220.101.47
+Jun 15 08:02:01 payliteng vsftpd[2001]: OK LOGIN: Client 185.220.101.47 anonymous
+Jun 15 08:02:05 payliteng vsftpd[2001]: OK DOWNLOAD: Client 185.220.101.47 "/etc/passwd" 2048 bytes
+Jun 15 08:02:10 payliteng vsftpd[2001]: OK DOWNLOAD: Client 185.220.101.47 "/etc/shadow" 1024 bytes
+Jun 15 08:07:00 payliteng vsftpd[2001]: CONNECT: Client 41.58.177.23
+Jun 15 08:07:01 payliteng vsftpd[2001]: OK LOGIN: Client 41.58.177.23 anonymous
+Jun 15 08:07:05 payliteng vsftpd[2001]: OK DOWNLOAD: Client 41.58.177.23 "customer_data.csv" 51200 bytes
+
+--- SQL INJECTION ATTEMPTS ---
+Jun 15 08:03:10 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:10 +0100] "GET /phpmyadmin HTTP/1.1" 404 256
+Jun 15 08:03:15 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:15 +0100] "GET /?id=1' OR '1'='1 HTTP/1.1" 200 4096
+Jun 15 08:03:20 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:20 +0100] "GET /?id=1 UNION SELECT username,password FROM users-- HTTP/1.1" 200 8192
+
+--- BINWALK ACTIVITY ---
+Jun 15 08:04:00 payliteng kernel: binwalk process started by 185.220.101.47 — firmware scan initiated
+Jun 15 08:04:05 payliteng kernel: binwalk extracted files to /tmp/extracted/
+
+--- PRIVILEGE ESCALATION ---
+Jun 15 08:05:01 payliteng sshd[1234]: pam_unix(sshd:session): session opened for user adaeze by (uid=0)
+Jun 15 08:05:30 payliteng sudo[4001]: adaeze : TTY=pts/0 ; PWD=/home/adaeze ; USER=root ; COMMAND=/bin/bash
+Jun 15 08:09:01 payliteng sshd[1234]: pam_unix(sshd:session): session opened for user root by (uid=0)
+
+--- DATA EXFILTRATION ALERTS ---
+Jun 15 08:10:00 payliteng kernel: ALERT — data exfiltration detected: 185.220.101.47 transferred 512MB outbound
+
+==================================================
+SUMMARY
+==================================================
+Total log entries:        30
+Failed logins:            8
+Unique attacking IPs:     2
+Successful logins:        2
+FTP events:               7
+SQL injection attempts:   3
+Binwalk events:           2
+Privilege escalations:    3
+Exfiltration alerts:      1
+==================================================
+Analyst: Innocent Elendu
+Report generated: 2026-06-27 13:57:57

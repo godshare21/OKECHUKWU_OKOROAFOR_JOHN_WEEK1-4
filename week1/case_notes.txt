@@ -1,0 +1,77 @@
+==========================================
+  CASE NOTES — WEEK 1 LAB
+  Analyst: OKECHUKWU OKOROAFOR JOHN
+  Date: Sat 27 Jun 2026 13:47:10 WAT
+  Classification: CONFIDENTIAL
+==========================================
+
+CASE REFERENCE: TechRise-W1-2026-001
+CLIENT: PayLiteNG (Nigerian Fintech Company)
+LOCATION: Aba, Abia State, Nigeria
+
+------------------------------------------
+INCIDENT SUMMARY
+------------------------------------------
+A suspicious login attempt was detected on the PayLiteNG customer
+login portal. The CISO, Mrs. Adaeze, reported that an unknown
+threat actor identified as @gr4yh4t has been targeting company
+executives and systems. As junior security consultant, I was
+tasked with performing an initial investigation and evidence
+collection.
+
+------------------------------------------
+TIMELINE OF EVENTS
+------------------------------------------
+[Week 1 - Day 1] Received case briefing from CISO
+[Week 1 - Day 1] Set up Kali Linux investigation environment
+[Week 1 - Day 1] Performed network interface enumeration
+[Week 1 - Day 1] Conducted baseline system audit
+[Week 1 - Day 2] Reviewed system logs for anomalies
+[Week 1 - Day 2] Identified open ports and running services
+[Week 1 - Day 2] Documented findings in ip_research.txt
+[Week 1 - Day 2] Completed syslog audit in syslog_audit.txt
+
+------------------------------------------
+KEY FINDINGS
+------------------------------------------
+1. Kali Linux investigation machine configured successfully
+2. Network connectivity confirmed to target environment
+3. System log review completed — sudo activity documented
+4. Active network connections enumerated via ss -tulnp
+5. Running processes reviewed for suspicious activity
+6. File permissions audit completed
+
+------------------------------------------
+EVIDENCE COLLECTED
+------------------------------------------
+- ip_research.txt    : Network interface and connectivity data
+- syslog_audit.txt   : System log entries and process listing
+
+------------------------------------------
+ACTIONS TAKEN
+------------------------------------------
+1. Secured case_notes.txt with restricted permissions (chmod 600)
+2. Created TechRise_Assignment folder structure
+3. Documented all commands used during investigation
+4. Prepared evidence files for Week 2 threat intelligence phase
+
+------------------------------------------
+NEXT STEPS
+------------------------------------------
+- Week 2: Perform OSINT on threat actor @gr4yh4t
+- Week 2: Build STRIDE threat model for PayLiteNG login portal
+- Week 2: Complete risk matrix with Likelihood x Impact scoring
+- Week 3: Analyse PayLiteNG FTP and web logs for attack evidence
+- Week 4: Perform authorised penetration test on Metasploitable2
+
+------------------------------------------
+ANALYST NOTES
+------------------------------------------
+This case involves a real Nigerian fintech company. All
+investigation activities are authorised and conducted within
+the TechRise lab environment only. No unauthorised systems
+were accessed at any point during this investigation.
+
+Analyst Signature: Innocent Elendu
+Date Signed: Sat 27 Jun 2026 13:47:10 WAT
+==========================================

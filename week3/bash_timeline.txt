@@ -1,0 +1,97 @@
+==========================================
+  PAYliteng LOG ANALYSIS REPORT
+  Analyst: OKECHUKWU OKOROAFOR JOHN
+  Date: Sat 27 Jun 2026 13:55:32 WAT
+  Log File: /home/chigo/TechRise_Assignment/week3/target.log
+==========================================
+
+--- FAILED LOGIN ATTEMPTS ---
+Jun 15 08:01:12 | IP: 185.220.101.47 | User: root
+Jun 15 08:01:15 | IP: 185.220.101.47 | User: root
+Jun 15 08:01:18 | IP: 185.220.101.47 | User: admin
+Jun 15 08:01:21 | IP: 185.220.101.47 | User: admin
+Jun 15 08:01:24 | IP: 185.220.101.47 | User: adaeze
+Jun 15 08:06:00 | IP: 192.168.1.105 | User: root
+Jun 15 08:06:05 | IP: 192.168.1.105 | User: root
+Jun 15 08:06:10 | IP: 192.168.1.105 | User: root
+
+--- ATTACKING IP ADDRESSES ---
+      5 185.220.101.47
+      3 192.168.1.105
+
+--- ANONYMOUS FTP LOGINS ---
+Jun 15 08:02:01 payliteng vsftpd[2001]: OK LOGIN: Client 185.220.101.47 anonymous
+Jun 15 08:07:01 payliteng vsftpd[2001]: OK LOGIN: Client 41.58.177.23 anonymous
+
+--- FILES DOWNLOADED VIA FTP ---
+Jun 15 08:02:05 payliteng vsftpd[2001]: OK DOWNLOAD: Client 185.220.101.47 "/etc/passwd" 2048 bytes
+Jun 15 08:02:10 payliteng vsftpd[2001]: OK DOWNLOAD: Client 185.220.101.47 "/etc/shadow" 1024 bytes
+Jun 15 08:07:05 payliteng vsftpd[2001]: OK DOWNLOAD: Client 41.58.177.23 "customer_data.csv" 51200 bytes
+
+--- SQL INJECTION ATTEMPTS ---
+Jun 15 08:03:10 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:10 +0100] "GET /phpmyadmin HTTP/1.1" 404 256
+Jun 15 08:03:15 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:15 +0100] "GET /?id=1' OR '1'='1 HTTP/1.1" 200 4096
+Jun 15 08:03:20 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:20 +0100] "GET /?id=1 UNION SELECT username,password FROM users-- HTTP/1.1" 200 8192
+
+--- SUCCESSFUL LOGINS ---
+Jun 15 08:05:00 payliteng sshd[1234]: Accepted password for adaeze from 41.58.177.23 port 5555 ssh2
+Jun 15 08:09:00 payliteng sshd[1234]: Accepted password for root from 41.58.177.23 port 6666 ssh2
+
+--- BINWALK ACTIVITY ---
+Jun 15 08:04:00 payliteng kernel: binwalk process started by 185.220.101.47 — firmware scan initiated
+Jun 15 08:04:05 payliteng kernel: binwalk extracted files to /tmp/extracted/
+
+--- PRIVILEGE ESCALATION ---
+Jun 15 08:05:01 payliteng sshd[1234]: pam_unix(sshd:session): session opened for user adaeze by (uid=0)
+Jun 15 08:05:30 payliteng sudo[4001]: adaeze : TTY=pts/0 ; PWD=/home/adaeze ; USER=root ; COMMAND=/bin/bash
+Jun 15 08:09:01 payliteng sshd[1234]: pam_unix(sshd:session): session opened for user root by (uid=0)
+
+--- DATA EXFILTRATION ALERTS ---
+Jun 15 08:10:00 payliteng kernel: ALERT — data exfiltration detected: 185.220.101.47 transferred 512MB outbound
+
+--- FULL ATTACK TIMELINE ---
+Jun 15 08:01:12 → Jun 15 08:01:12 payliteng sshd[1234]: Failed password for root from 185.220.101.47 port 4444 ssh2
+Jun 15 08:01:15 → Jun 15 08:01:15 payliteng sshd[1234]: Failed password for root from 185.220.101.47 port 4444 ssh2
+Jun 15 08:01:18 → Jun 15 08:01:18 payliteng sshd[1234]: Failed password for admin from 185.220.101.47 port 4444 ssh2
+Jun 15 08:01:21 → Jun 15 08:01:21 payliteng sshd[1234]: Failed password for admin from 185.220.101.47 port 4445 ssh2
+Jun 15 08:01:24 → Jun 15 08:01:24 payliteng sshd[1234]: Failed password for adaeze from 185.220.101.47 port 4446 ssh2
+Jun 15 08:02:00 → Jun 15 08:02:00 payliteng vsftpd[2001]: CONNECT: Client 185.220.101.47
+Jun 15 08:02:01 → Jun 15 08:02:01 payliteng vsftpd[2001]: OK LOGIN: Client 185.220.101.47 anonymous
+Jun 15 08:02:05 → Jun 15 08:02:05 payliteng vsftpd[2001]: OK DOWNLOAD: Client 185.220.101.47 "/etc/passwd" 2048 bytes
+Jun 15 08:02:10 → Jun 15 08:02:10 payliteng vsftpd[2001]: OK DOWNLOAD: Client 185.220.101.47 "/etc/shadow" 1024 bytes
+Jun 15 08:03:00 → Jun 15 08:03:00 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:00 +0100] "GET /admin HTTP/1.1" 403 512
+Jun 15 08:03:05 → Jun 15 08:03:05 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:05 +0100] "GET /admin/dashboard HTTP/1.1" 403 512
+Jun 15 08:03:10 → Jun 15 08:03:10 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:10 +0100] "GET /phpmyadmin HTTP/1.1" 404 256
+Jun 15 08:03:15 → Jun 15 08:03:15 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:15 +0100] "GET /?id=1' OR '1'='1 HTTP/1.1" 200 4096
+Jun 15 08:03:20 → Jun 15 08:03:20 payliteng apache2[3001]: 185.220.101.47 - - [15/Jun/2026:08:03:20 +0100] "GET /?id=1 UNION SELECT username,password FROM users-- HTTP/1.1" 200 8192
+Jun 15 08:04:00 → Jun 15 08:04:00 payliteng kernel: binwalk process started by 185.220.101.47 — firmware scan initiated
+Jun 15 08:04:05 → Jun 15 08:04:05 payliteng kernel: binwalk extracted files to /tmp/extracted/
+Jun 15 08:05:00 → Jun 15 08:05:00 payliteng sshd[1234]: Accepted password for adaeze from 41.58.177.23 port 5555 ssh2
+Jun 15 08:05:01 → Jun 15 08:05:01 payliteng sshd[1234]: pam_unix(sshd:session): session opened for user adaeze by (uid=0)
+Jun 15 08:05:30 → Jun 15 08:05:30 payliteng sudo[4001]: adaeze : TTY=pts/0 ; PWD=/home/adaeze ; USER=root ; COMMAND=/bin/bash
+Jun 15 08:06:00 → Jun 15 08:06:00 payliteng sshd[1234]: Failed password for root from 192.168.1.105 port 2222 ssh2
+Jun 15 08:06:05 → Jun 15 08:06:05 payliteng sshd[1234]: Failed password for root from 192.168.1.105 port 2222 ssh2
+Jun 15 08:06:10 → Jun 15 08:06:10 payliteng sshd[1234]: Failed password for root from 192.168.1.105 port 2222 ssh2
+Jun 15 08:07:00 → Jun 15 08:07:00 payliteng vsftpd[2001]: CONNECT: Client 41.58.177.23
+Jun 15 08:07:01 → Jun 15 08:07:01 payliteng vsftpd[2001]: OK LOGIN: Client 41.58.177.23 anonymous
+Jun 15 08:07:05 → Jun 15 08:07:05 payliteng vsftpd[2001]: OK DOWNLOAD: Client 41.58.177.23 "customer_data.csv" 51200 bytes
+Jun 15 08:08:00 → Jun 15 08:08:00 payliteng apache2[3001]: 192.168.1.1 - - [15/Jun/2026:08:08:00 +0100] "GET /index.html HTTP/1.1" 200 1024
+Jun 15 08:08:05 → Jun 15 08:08:05 payliteng apache2[3001]: 192.168.1.1 - - [15/Jun/2026:08:08:05 +0100] "GET /about.html HTTP/1.1" 200 2048
+Jun 15 08:09:00 → Jun 15 08:09:00 payliteng sshd[1234]: Accepted password for root from 41.58.177.23 port 6666 ssh2
+Jun 15 08:09:01 → Jun 15 08:09:01 payliteng sshd[1234]: pam_unix(sshd:session): session opened for user root by (uid=0)
+Jun 15 08:10:00 → Jun 15 08:10:00 payliteng kernel: ALERT — data exfiltration detected: 185.220.101.47 transferred 512MB outbound
+
+==========================================
+SUMMARY
+==========================================
+Total log entries:      30
+Failed logins:          8
+Attacking IPs:          2
+Anonymous FTP logins:   2
+Files downloaded:       3
+SQL injection attempts: 2
+Successful logins:      2
+Exfiltration alerts:    1
+==========================================
+Analyst: Innocent Elendu
+Report generated: Sat 27 Jun 2026 13:55:32 WAT

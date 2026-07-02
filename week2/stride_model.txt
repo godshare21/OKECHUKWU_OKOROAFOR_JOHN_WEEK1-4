@@ -1,0 +1,147 @@
+==========================================
+  STRIDE THREAT MODEL — WEEK 2 LAB
+  Analyst: OKECHUKWU OKOROAFOR JOHN
+  Date: Sat 27 Jun 2026 13:49:43 WAT
+  Target System: PayLiteNG Customer Login Portal
+==========================================
+
+SYSTEM DESCRIPTION:
+The PayLiteNG customer login portal allows users to authenticate
+using email and password. It connects to a backend database
+storing customer financial data and transaction records.
+
+DATA FLOW DIAGRAM COMPONENTS:
+- User Browser → Login Form → Web Server → Auth Service → Database
+- Threat Actor: @gr4yh4t (IP: 185.220.101.47 — Tor exit node)
+
+==========================================
+S — SPOOFING (Faking Identity)
+==========================================
+THREAT: An attacker could spoof a legitimate PayLiteNG customer
+by using stolen credentials obtained through phishing emails
+targeting Mrs. Adaeze and other executives.
+
+EXAMPLE: @gr4yh4t sends a phishing email impersonating PayLiteNG
+IT support, tricks an employee into revealing their login
+credentials, then logs in as that employee.
+
+CONTROL: Implement Multi-Factor Authentication (MFA) on all
+customer and admin accounts. Use FIDO2/WebAuthn hardware tokens
+for executive accounts.
+
+LIKELIHOOD: High | IMPACT: Critical
+CVSS SCORE: 8.1 (AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N)
+
+==========================================
+T — TAMPERING (Modifying Data)
+==========================================
+THREAT: An attacker with access to the login portal could
+attempt SQL injection to modify transaction records, alter
+account balances, or change user permissions in the database.
+
+EXAMPLE: Injecting ' OR '1'='1 into the login form to bypass
+authentication and gain unauthorised access to modify customer
+financial records.
+
+CONTROL: Implement parameterised queries and prepared statements
+across all database interactions. Deploy a Web Application
+Firewall (WAF) to detect and block SQL injection attempts.
+
+LIKELIHOOD: Medium | IMPACT: Critical
+CVSS SCORE: 8.8 (AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+
+==========================================
+R — REPUDIATION (Denying Actions)
+==========================================
+THREAT: A malicious insider or compromised account could perform
+fraudulent transactions and deny having done so, since PayLiteNG
+may lack sufficient audit logging to prove who did what and when.
+
+EXAMPLE: An attacker transfers funds from customer accounts and
+claims the transaction logs are incomplete or tampered with,
+making it impossible to prove who initiated the transfer.
+
+CONTROL: Implement tamper-proof audit logging using append-only
+log storage. All login attempts, transactions, and admin actions
+must be timestamped and signed. Logs must be stored off-system.
+
+LIKELIHOOD: Medium | IMPACT: High
+CVSS SCORE: 6.5 (AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N)
+
+==========================================
+I — INFORMATION DISCLOSURE (Data Leaks)
+==========================================
+THREAT: The PayLiteNG login portal may leak sensitive information
+through verbose error messages, exposed API endpoints, or
+unencrypted data transmission revealing customer PII and
+financial data to unauthorised parties.
+
+EXAMPLE: A failed login attempt returns the error "Password
+incorrect for user john@example.com" — confirming the email
+exists. An attacker uses this to build a valid user list for
+targeted attacks.
+
+CONTROL: Implement generic error messages that do not confirm
+whether a username or email exists. Enforce HTTPS/TLS 1.3 across
+all portal pages. Disable directory listing on the web server.
+
+LIKELIHOOD: High | IMPACT: High
+CVSS SCORE: 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)
+
+==========================================
+D — DENIAL OF SERVICE (Disrupting Availability)
+==========================================
+THREAT: An attacker could flood the PayLiteNG login portal with
+automated requests, locking out legitimate customers and
+disrupting financial services — causing reputational and
+financial damage to the company.
+
+EXAMPLE: @gr4yh4t uses a botnet routed through Tor exit nodes
+(like 185.220.101.47) to send thousands of login attempts per
+second, crashing the authentication service and making the
+portal unavailable to real customers.
+
+CONTROL: Implement rate limiting on the login endpoint (maximum
+5 attempts per IP per minute). Deploy a CDN with DDoS protection
+such as Cloudflare. Configure account lockout after 5 failed
+attempts with CAPTCHA challenge.
+
+LIKELIHOOD: High | IMPACT: High
+CVSS SCORE: 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+
+==========================================
+E — ELEVATION OF PRIVILEGE (Gaining More Access)
+==========================================
+THREAT: An attacker who gains a low-privilege customer account
+could exploit vulnerabilities in the portal to escalate their
+privileges to admin level, gaining access to all customer data,
+transaction controls, and system configuration.
+
+EXAMPLE: Exploiting a broken access control vulnerability where
+the admin panel URL /admin/dashboard is not properly protected,
+allowing any authenticated user to access it by simply navigating
+to the URL directly.
+
+CONTROL: Implement Role-Based Access Control (RBAC) enforced
+server-side. Admin functions must require re-authentication.
+Conduct regular access control audits. Apply principle of
+least privilege to all user roles.
+
+LIKELIHOOD: Medium | IMPACT: Critical
+CVSS SCORE: 8.8 (AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+
+==========================================
+SUMMARY TABLE
+==========================================
+| Threat | Likelihood | Impact   | CVSS |
+|--------|------------|----------|------|
+| S      | High       | Critical | 8.1  |
+| T      | Medium     | Critical | 8.8  |
+| R      | Medium     | High     | 6.5  |
+| I      | High       | High     | 7.5  |
+| D      | High       | High     | 7.5  |
+| E      | Medium     | Critical | 8.8  |
+==========================================
+
+Analyst: Innocent Elendu
+Date: Sat 27 Jun 2026 13:49:43 WAT
